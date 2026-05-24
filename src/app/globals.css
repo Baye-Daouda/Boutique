@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ef;
+  --foreground: #1c1917;
+  --muted: #78716c;
+  --card: #ffffff;
+  --card-hover: #faf9f7;
+  --accent: #b45309;
+  --accent-light: #d97706;
+  --accent-dark: #92400e;
+  --accent-soft: #fff7ed;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --success: #15803d;
+  --shadow: 0 4px 24px -4px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 20px 50px -12px rgba(28, 25, 23, 0.15);
+  --radius: 1rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(180, 83, 9, 0.06),
+      transparent
+    ),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(180, 83, 9, 0.04), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gradient-text {
+  color: var(--accent-dark);
+  font-style: italic;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-white shadow-md transition-all duration-300 hover:bg-accent-dark hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-card px-7 py-3.5 text-sm font-medium text-foreground shadow-sm transition-all duration-300 hover:border-foreground/20 hover:shadow-md;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-foreground hover:bg-black/5;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-light hover:-translate-y-0.5;
+}
+
+.section-badge {
+  @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent;
+}
+
+.section-badge::before {
+  content: "";
+  @apply h-px w-8 bg-accent/40;
+}
+
+.section-title {
+  @apply font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15];
+}
+
+.section-subtitle {
+  @apply mt-4 max-w-xl text-base leading-relaxed text-muted;
+}
+
+.card {
+  @apply rounded-2xl border border-border bg-card transition-all duration-300;
+  box-shadow: var(--shadow);
+}
+
+.card-hover {
+  @apply hover:border-border-strong hover:shadow-[var(--shadow-lg)] hover:-translate-y-1;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-border-strong bg-card px-4 py-3.5 text-foreground placeholder:text-muted/70 outline-none transition-all duration-200 focus:border-accent/40 focus:ring-4 focus:ring-accent/10;
+}
+
+.glass-nav {
+  @apply border-b border-border/80 bg-card/80 backdrop-blur-xl backdrop-saturate-150;
+}
+
+.image-frame {
+  @apply overflow-hidden rounded-2xl bg-stone-100;
+}
+
+.before-after-container {
+  @apply relative overflow-hidden rounded-3xl cursor-col-resize select-none shadow-[var(--shadow-lg)];
+}
+
+.before-after-handle {
+  @apply absolute top-0 bottom-0 w-0.5 bg-white z-10 shadow-lg;
+}
+
+.before-after-handle::after {
+  content: "";
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-white border-2 border-stone-200 shadow-xl;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231c1917' stroke-width='2'%3E%3Cpath d='M8 6l-4 6 4 6M16 6l4 6-4 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.prose-link {
+  @apply text-accent font-medium underline-offset-4 hover:underline transition-colors;
 }
